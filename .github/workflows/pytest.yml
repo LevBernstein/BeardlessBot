@@ -41,7 +41,7 @@ jobs:
           pip install -r resources/requirements.txt
       - name: Test with pytest
         run: |
-          coverage run -m pytest -Wignore
+          coverage run --branch -m pytest -Wignore
       - name: View code coverage
         run: |
           coverage report -m
