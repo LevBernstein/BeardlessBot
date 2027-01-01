@@ -23,7 +23,7 @@ Beardless Bot, follow the steps outlined directly below in
 `pip3 install -r resources/requirements.txt`. If you are using python
 virtualenv, name your virtualenv "venv" and run `source venv/bin/activate`
 before running `pip3 install`. Beardless Bot requires at least Python 3.12, and
-has been tested on 3.12.0, 3.12.6, and 3.13.0. Older versions of Beardless
+has been tested on 3.12.16, 3.13.18, and 3.14.11. Older versions of Beardless
 Bot--specifically those before version 2.5.0--can also run on Python 3.10 and
 3.11.
 
@@ -60,6 +60,9 @@ free to open a Pull Request with an explanation of what your changes
 accomplish. There are also several issues open in the Issues tab that
 could use someone tackling them. Please make sure your code is PEP8
 compliant (except for tabs), with a column limit of 80.
+
+Do not use generative AI when contributing to Beardless Bot. I will reject any
+and all AI PRs.
 
 
 ## Testing

@@ -1400,11 +1400,15 @@ def test_with_ruff_for_code_quality() -> None:
 				(Shouldn't be present in production code)
 			TD003: Missing issue link in TODO
 				(Only some TODOs have issue links)
+			TC002: Move third-party import into a type-checking block
+				(Will fix with lazy import in Python 3.15)
+			TC003: Move standard library import into a type-checking block
+				(Will fix with lazy import in Python 3.15)
 
 	"""
 	version = sys.version_info
 	invalid_codes = "CPY001,D203,D206,D212,ERA001,Q003,S311,TD002,W191"
-	temporary_ignore_codes = "D103,FIX002,ISC004,S101,TD003"
+	temporary_ignore_codes = "D103,FIX002,ISC004,S101,TD003,TC002,TC003"
 	assert subprocess.run(
 		[
 			sys.executable,
