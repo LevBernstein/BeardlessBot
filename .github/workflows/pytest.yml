@@ -27,7 +27,7 @@ jobs:
     name: Beardless Bot Python ${{ matrix.python-version }} unit tests
     steps:
       - name: Enable Brawl tests on latest Python only
-        if: ${{ matrix.python-version == '3.13.0' }}
+        if: ${{ matrix.python-version == '3.13.18' }}
         run: |
           echo "BRAWLKEY=${{ secrets.BRAWLKEY }}" >> $GITHUB_ENV
       - uses: actions/checkout@v7
