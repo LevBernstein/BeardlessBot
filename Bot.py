@@ -13,7 +13,7 @@ from typing import Final
 import aiofiles
 import dotenv
 import nextcord
-from httpx import RequestError
+from httpx2 import RequestError
 from nextcord.ext import commands
 from nextcord.utils import get
 
@@ -1432,7 +1432,7 @@ if __name__ == "__main__":  # pragma: no cover
 	)
 
 	# Tendency to flood logs with INFO-level calls; set them to >= WARNING
-	logging.getLogger("httpx").setLevel(logging.WARNING)
+	logging.getLogger("httpx2").setLevel(logging.WARNING)
 	logging.getLogger("nextcord").setLevel(logging.WARNING)
 
 	launch()

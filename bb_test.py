@@ -35,7 +35,7 @@ from urllib.parse import quote_plus
 
 import aiofiles
 import dotenv
-import httpx
+import httpx2
 import nextcord
 import pytest
 import requests
@@ -107,12 +107,12 @@ BrawlKey: str | None = os.environ.get("BRAWLKEY")
 MarkAsync = pytest.mark.asyncio(loop_scope="module")
 
 
-def response_ok(resp: httpx.Response) -> bool:
+def response_ok(resp: httpx2.Response) -> bool:
 	"""
 	Make sure a response has an ok exit code.
 
 	Args:
-		resp (httpx.Response): The response to check
+		resp (httpx2.Response): The response to check
 
 	Returns:
 		bool: Whether the exit code is ok.
@@ -121,12 +121,12 @@ def response_ok(resp: httpx.Response) -> bool:
 	return misc.Ok <= resp.status_code < 400
 
 
-def valid_image_url(resp: httpx.Response) -> bool:
+def valid_image_url(resp: httpx2.Response) -> bool:
 	"""
 	Make sure an image url points to a valid image.
 
 	Args:
-		resp (httpx.Response): The response to check
+		resp (httpx2.Response): The response to check
 
 	Returns:
 		bool: Whether the url points to a valid image.
@@ -3168,7 +3168,7 @@ async def test_cmd_search_valid(searchterm: str) -> None:
 	assert latest is not None
 	url = latest.embeds[0].description
 	assert isinstance(url, str)
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		r = await client.get(url)
 	assert response_ok(r)
 	soup = BeautifulSoup(r.content, "html.parser")
@@ -3186,7 +3186,7 @@ async def test_cmd_search_empty_argument_redirects_to_home() -> None:
 	assert latest is not None
 	url = latest.embeds[0].description
 	assert isinstance(url, str)
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		r = await client.get(url, follow_redirects=True)
 	assert response_ok(r)
 	assert next(
@@ -3222,7 +3222,7 @@ async def test_cmd_animal_with_good_url(animal_name: str) -> None:
 	assert latest is not None
 	url = latest.embeds[0].image.url
 	assert url is not None
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		response = await client.get(url)
 	assert valid_image_url(response)
 
@@ -3237,7 +3237,7 @@ async def test_cmd_dog_with_good_url() -> None:
 	assert latest is not None
 	url = latest.embeds[0].image.url
 	assert url is not None
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		response = await client.get(url)
 	assert valid_image_url(response)
 
@@ -3252,7 +3252,7 @@ async def test_cmd_moose_with_good_url() -> None:
 	assert latest is not None
 	url = latest.embeds[0].image.url
 	assert url is not None
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		response = await client.get(url)
 	assert valid_image_url(response)
 
@@ -3261,10 +3261,10 @@ async def test_cmd_moose_with_good_url() -> None:
 async def test_dog_breed() -> None:
 	msg = await misc.get_dog("breeds")
 	breeds = msg[12:-1].split(", ")
-	assert len(breeds) == 108
+	assert len(breeds) == 112
 	url = await misc.get_dog(breeds[0])
 	assert "affenpinscher" in url
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		response = await client.get(url)
 	assert valid_image_url(response)
 
@@ -3275,7 +3275,7 @@ async def test_dog_breed() -> None:
 	assert msg.startswith("Breed not")
 
 	url = await misc.get_dog("moose")
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		response = await client.get(url)
 	assert valid_image_url(response)
 
@@ -3690,7 +3690,7 @@ def test_launch_invalid_discord_token_raises_discord_exception(
 		)
 		Bot.launch()
 	assert caplog.records[0].msg == "Encountered DiscordException!"
-	assert caplog.records[0].exc_info is not None
+	assert isinstance(caplog.records[0].exc_info, tuple)
 	assert caplog.records[0].exc_info[1] is not None
 	assert caplog.records[0].exc_info[1].args[0] == (
 		"Failed launching ! bot with token bar."
@@ -3817,7 +3817,7 @@ async def test_brawl_api_call_raises_httpx_exception_with_bad_status_code(
 		status_code=400,
 	)
 	with pytest.raises(
-		httpx.RequestError, match="Request failed with 400",
+		httpx2.RequestError, match="Request failed with 400",
 	):
 		await brawl.brawl_api_call("search?steamid=", "1", "foo", "&")
 

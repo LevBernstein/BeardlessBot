@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import aiofiles
-import httpx
+import httpx2
 from bs4 import BeautifulSoup
 from nextcord import Colour, Embed, Member, User
 from steam import steamid
@@ -74,7 +74,7 @@ Regions = (
 def get_brawl_data() -> dict[
 	str, dict[str, list[dict[str, str | dict[str, str | dict[str, str]]]]],
 ]:
-	r = httpx.get("https://www.brawlhalla.com/legends", timeout=10)
+	r = httpx2.get("https://www.brawlhalla.com/legends", timeout=10)
 	soup = BeautifulSoup(r.content.decode("utf-8"), "html.parser")
 	brawl_dict = json.loads(
 		json.loads(soup.find_all("script")[3].contents[0])["body"],
@@ -156,10 +156,10 @@ async def brawl_api_call(
 	route: str, arg: str | int, brawl_key: str, amp: str = "?",
 ) -> dict[str, Any] | list[dict[str, str | int]]:
 	url = f"https://api.brawlhalla.com/{route}{arg}{amp}api_key={brawl_key}"
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		r = await client.get(url)
 	if r.status_code != Ok:
-		raise httpx.RequestError("Request failed with " + str(r.status_code))
+		raise httpx2.RequestError("Request failed with " + str(r.status_code))
 	j = r.json()
 	assert isinstance(j, dict | list)
 	return j

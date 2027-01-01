@@ -11,7 +11,7 @@ from typing import Any, Final, override
 from urllib.parse import quote_plus
 from zoneinfo import ZoneInfo
 
-import httpx
+import httpx2
 import nextcord
 from bs4 import BeautifulSoup
 from nextcord.ext import commands
@@ -278,12 +278,12 @@ def fetch_avatar(
 	return user.default_avatar.url
 
 
-class AnimalException(httpx.RequestError):
+class AnimalException(httpx2.RequestError):
 	"""Exception raised when an Animal API call fails."""
 
 	def __init__(self, *, animal: str) -> None:
 		"""
-		httpx.RequestError wrapper.
+		httpx2.RequestError wrapper.
 
 		Call super().__init__ with an Exception message based on whatever
 		animal API call has failed.
@@ -319,7 +319,7 @@ async def fetch_animal(url: str, *args: str | int) -> str | None:
 			else, None.
 
 	"""
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		r = await client.get(url)
 	if r.status_code == Ok:
 		j = r.json()
@@ -332,7 +332,7 @@ async def fetch_animal(url: str, *args: str | int) -> str | None:
 
 
 async def get_moose() -> str:
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		r = await client.get("https://github.com/LevBernstein/moosePictures/")
 	if r.status_code == Ok:
 		soup = BeautifulSoup(r.content.decode("utf-8"), "html.parser")
@@ -361,7 +361,7 @@ async def get_dog(breed: str | None = None) -> str:
 	elif breed == "moose":
 		return await get_moose()
 	elif breed.startswith("breed"):
-		async with httpx.AsyncClient(timeout=10) as client:
+		async with httpx2.AsyncClient(timeout=10) as client:
 			r = await client.get("https://dog.ceo/api/breeds/list/all")
 		if r.status_code == Ok:
 			return "Dog breeds: {}.".format(
@@ -394,7 +394,7 @@ def get_frog_list() -> list[str]:
 		list[str]: A list of frog image filenames.
 
 	"""
-	r = httpx.get(
+	r = httpx2.get(
 		"https://github.com/a9-i/frog/tree/main/ImgSetOpt", timeout=10,
 	)
 	soup = BeautifulSoup(r.content.decode("utf-8"), "html.parser")
@@ -454,7 +454,7 @@ async def get_animal(animal_type: str) -> str:
 
 
 async def define(word: str) -> nextcord.Embed:
-	async with httpx.AsyncClient(timeout=10) as client:
+	async with httpx2.AsyncClient(timeout=10) as client:
 		r = await client.get(
 			"https://api.dictionaryapi.dev/api/v2/entries/en_US/" + word,
 		)
